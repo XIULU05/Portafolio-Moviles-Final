@@ -1,0 +1,105 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="App16.MainPage"
+             NavigationPage.HasNavigationBar="False"
+             Shell.NavBarIsVisible="False">
+
+    <Grid>
+        <Image Source="fondo_factorial.png"
+               Aspect="AspectFill"
+               HorizontalOptions="FillAndExpand"
+               VerticalOptions="FillAndExpand"/>
+
+        <ScrollView>
+            <Grid RowDefinitions="*" Padding="30">
+
+                <Border StrokeShape="RoundRectangle 40"
+                        StrokeThickness="1.5"
+                        BackgroundColor="#80FFFFFF" 
+                        Padding="30"
+                        VerticalOptions="Center"
+                        Margin="0,20">
+
+                    <Border.Stroke>
+                        <LinearGradientBrush EndPoint="1,1">
+                            <GradientStop Color="#FFFFFF" Offset="0.0"/>
+                            <GradientStop Color="#D500F9" Offset="1.0"/>
+                        </LinearGradientBrush>
+                    </Border.Stroke>
+
+                    <Border.Shadow>
+                        <Shadow Brush="#AA00FF" Offset="0,10" Radius="30" Opacity="0.25"/>
+                    </Border.Shadow>
+
+                    <VerticalStackLayout Spacing="25">
+
+                        <VerticalStackLayout Spacing="5">
+                            <Label Text="ALGORITMO MATEMÁTICO" 
+                                   TextColor="#AA00FF" 
+                                   FontSize="12" 
+                                   FontAttributes="Bold" 
+                                   CharacterSpacing="3" 
+                                   HorizontalOptions="Center"/>
+
+                            <Label Text="Factorial" 
+                                   TextColor="#1A1A1A" 
+                                   FontSize="42" 
+                                   FontAttributes="Bold" 
+                                   HorizontalOptions="Center"/>
+
+                            <Label Text="n!" 
+                                   FontSize="60" 
+                                   TextColor="#D500F9" 
+                                   HorizontalOptions="Center" 
+                                   FontAttributes="Bold"
+                                   Opacity="0.8"/>
+                        </VerticalStackLayout>
+
+                        <Border Stroke="#D500F9" StrokeThickness="1" StrokeShape="RoundRectangle 15" BackgroundColor="#90FFFFFF" HeightRequest="60" Padding="15,0">
+                            <Entry x:Name="InputEntry" 
+                                   Placeholder="Número (ej: 5)" 
+                                   Keyboard="Numeric" 
+                                   TextColor="#1A1A1A" 
+                                   PlaceholderColor="#555" 
+                                   FontSize="22"
+                                   HorizontalTextAlignment="Center"
+                                   VerticalOptions="Center"/>
+                        </Border>
+
+                        <Button Text="CALCULAR RESULTADO" 
+                                Clicked="OnCalculateClicked"
+                                TextColor="White" 
+                                FontAttributes="Bold" 
+                                FontSize="16"
+                                CornerRadius="25"
+                                HeightRequest="55">
+                            <Button.Background>
+                                <LinearGradientBrush EndPoint="1,0">
+                                    <GradientStop Color="#AA00FF" Offset="0.0"/>
+                                    <GradientStop Color="#D500F9" Offset="1.0"/>
+                                </LinearGradientBrush>
+                            </Button.Background>
+                            <Button.Shadow>
+                                <Shadow Brush="#D500F9" Offset="0,5" Radius="15" Opacity="0.4"/>
+                            </Button.Shadow>
+                        </Button>
+
+                        <Border BackgroundColor="#CCF3E5F5" StrokeShape="RoundRectangle 20" Padding="20" StrokeThickness="0">
+                            <VerticalStackLayout Spacing="10">
+                                <Label Text="DESGLOSE:" TextColor="#7B1FA2" FontSize="11" FontAttributes="Bold" CharacterSpacing="1"/>
+                                <Label x:Name="ResultLabel" 
+                                       Text="..." 
+                                       TextColor="#4A148C" 
+                                       FontSize="16" 
+                                       LineBreakMode="WordWrap"
+                                       HorizontalTextAlignment="Center"/>
+                            </VerticalStackLayout>
+                        </Border>
+
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+        </ScrollView>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,163 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="App14.MainPage"
+             NavigationPage.HasNavigationBar="False"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#121212">
+
+    <Grid>
+        <Image Source="fondo_showroom.png"
+               Aspect="AspectFill"
+               HorizontalOptions="FillAndExpand"
+               VerticalOptions="FillAndExpand"
+               Opacity="0.8"/>
+
+        <Grid RowDefinitions="Auto, *, Auto">
+
+            <VerticalStackLayout Grid.Row="0" Padding="25,30,25,10" Spacing="5">
+                <Label Text="CONCESIONARIO" 
+                       TextColor="#FFD700" 
+                       FontSize="12" 
+                       FontAttributes="Bold" 
+                       CharacterSpacing="4"
+                       HorizontalOptions="Center"/>
+
+                <Label Text="Showroom Virtual" 
+                       TextColor="White" 
+                       FontSize="30" 
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center"/>
+
+                <Border StrokeShape="RoundRectangle 15"
+                        BackgroundColor="#2A2A2A"
+                        Stroke="#444444"
+                        StrokeThickness="1"
+                        HeightRequest="50"
+                        Padding="15,0"
+                        Margin="0,15,0,0">
+                    <Grid ColumnDefinitions="30, *">
+                        <Label Grid.Column="0" Text="🔍" FontSize="18" VerticalOptions="Center" TextColor="#888"/>
+                        <SearchBar Grid.Column="1" 
+                                   x:Name="BarraBusqueda"
+                                   Placeholder="Buscar marca o modelo..."
+                                   TextColor="White" 
+                                   PlaceholderColor="#888"
+                                   TextChanged="OnSearchTextChanged"
+                                   Background="Transparent"
+                                   VerticalOptions="Center"/>
+                    </Grid>
+                </Border>
+            </VerticalStackLayout>
+
+            <CollectionView x:Name="ListaVehiculos"
+                            Grid.Row="1"
+                            SelectionMode="Single"
+                            SelectionChanged="OnVehiculoSelected"
+                            Margin="10,0">
+
+                <CollectionView.ItemsLayout>
+                    <GridItemsLayout Orientation="Vertical" 
+                                     Span="2" 
+                                     HorizontalItemSpacing="10" 
+                                     VerticalItemSpacing="15"/>
+                </CollectionView.ItemsLayout>
+
+                <CollectionView.Footer>
+                    <BoxView HeightRequest="20" Color="Transparent"/>
+                </CollectionView.Footer>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border StrokeShape="RoundRectangle 15"
+                                StrokeThickness="1"
+                                Stroke="#333"
+                                BackgroundColor="#CC1E1E1E" 
+                                Padding="0"
+                                Margin="0"
+                                HeightRequest="230">
+                            <Grid RowDefinitions="130, *, Auto">
+
+                                <Grid Grid.Row="0" BackgroundColor="#050505">
+                                    <Image Source="{Binding Imagen}" 
+                                           Aspect="AspectFit" 
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center"/>
+
+                                    <Border HorizontalOptions="End" VerticalOptions="Start" Margin="8" 
+                                            BackgroundColor="White" StrokeShape="RoundRectangle 6" 
+                                            Padding="3" HeightRequest="30" WidthRequest="45">
+                                        <Image Source="{Binding Logo}" Aspect="AspectFit"/>
+                                    </Border>
+                                </Grid>
+
+                                <VerticalStackLayout Grid.Row="1" Padding="10,8" Spacing="2" VerticalOptions="Center">
+                                    <Label Text="{Binding Marca}" 
+                                           TextColor="#AAAAAA" 
+                                           FontSize="11" 
+                                           FontAttributes="Bold" 
+                                           CharacterSpacing="1"
+                                           LineBreakMode="TailTruncation"/>
+
+                                    <Label Text="{Binding Modelo}" 
+                                           TextColor="White" 
+                                           FontSize="15" 
+                                           FontAttributes="Bold" 
+                                           LineBreakMode="TailTruncation" 
+                                           MaxLines="2"/>
+                                </VerticalStackLayout>
+
+                                <Border Grid.Row="2" BackgroundColor="#111" StrokeThickness="0" Padding="10,8">
+                                    <Grid ColumnDefinitions="*, Auto">
+                                        <Label Grid.Column="0" Text="{Binding Tipo}" 
+                                               TextColor="Gray" FontSize="10" 
+                                               VerticalOptions="Center" LineBreakMode="TailTruncation"/>
+
+                                        <Label Grid.Column="1" Text="{Binding PrecioFormateado}" 
+                                               TextColor="#FFD700" FontSize="13" 
+                                               FontAttributes="Bold" VerticalOptions="Center"/>
+                                    </Grid>
+                                </Border>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Border Grid.Row="2" BackgroundColor="#111" StrokeThickness="0" Padding="0,10">
+                <Grid ColumnDefinitions="*,*,*,*">
+                    <VerticalStackLayout Grid.Column="0" Spacing="2">
+                        <VerticalStackLayout.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnHomeClicked"/>
+                        </VerticalStackLayout.GestureRecognizers>
+                        <Label Text="🏠" FontSize="20" HorizontalOptions="Center" TextColor="White"/>
+                        <Label Text="Inicio" FontSize="10" TextColor="White" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="1" Spacing="2">
+                        <VerticalStackLayout.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnBuscarClicked"/>
+                        </VerticalStackLayout.GestureRecognizers>
+                        <Label Text="🔍" FontSize="20" HorizontalOptions="Center" TextColor="Gray"/>
+                        <Label Text="Buscar" FontSize="10" TextColor="Gray" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="2" Spacing="2">
+                        <VerticalStackLayout.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnFavoritosClicked"/>
+                        </VerticalStackLayout.GestureRecognizers>
+                        <Label Text="❤️" FontSize="20" HorizontalOptions="Center" TextColor="Gray"/>
+                        <Label Text="Favoritos" FontSize="10" TextColor="Gray" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="3" Spacing="2">
+                        <VerticalStackLayout.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnPerfilClicked"/>
+                        </VerticalStackLayout.GestureRecognizers>
+                        <Label Text="👤" FontSize="20" HorizontalOptions="Center" TextColor="Gray"/>
+                        <Label Text="Perfil" FontSize="10" TextColor="Gray" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
+            <ActivityIndicator x:Name="IndicadorCarga" IsRunning="False" IsVisible="False" Color="#FFD700" VerticalOptions="Center" HorizontalOptions="Center" Grid.Row="1"/>
+        </Grid>
+    </Grid>
+</ContentPage>

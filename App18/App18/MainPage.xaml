@@ -1,0 +1,117 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="App18.MainPage"
+             NavigationPage.HasNavigationBar="False"
+             Shell.NavBarIsVisible="False">
+
+    <Grid>
+        <Image Source="fondo_palindromo.jpg"
+               Aspect="AspectFill"
+               HorizontalOptions="FillAndExpand"
+               VerticalOptions="FillAndExpand"/>
+
+        <ScrollView>
+            <Grid RowDefinitions="*" Padding="30">
+
+                <Border StrokeShape="RoundRectangle 30"
+                        StrokeThickness="1"
+                        BackgroundColor="#CCFFFFFF" 
+                        Padding="30"
+                        VerticalOptions="Center"
+                        Margin="0,20">
+
+                    <Border.Stroke>
+                        <LinearGradientBrush EndPoint="1,1">
+                            <GradientStop Color="#FFFFFF" Offset="0.0"/>
+                            <GradientStop Color="#00B0FF" Offset="1.0"/>
+                        </LinearGradientBrush>
+                    </Border.Stroke>
+
+                    <Border.Shadow>
+                        <Shadow Brush="#00B0FF" Offset="0,10" Radius="30" Opacity="0.2"/>
+                    </Border.Shadow>
+
+                    <VerticalStackLayout Spacing="25">
+
+                        <VerticalStackLayout Spacing="5">
+                            <Label Text="ANALIZADOR DE TEXTO" 
+                                   TextColor="#0091EA" 
+                                   FontSize="12" 
+                                   FontAttributes="Bold" 
+                                   CharacterSpacing="3" 
+                                   HorizontalOptions="Center"/>
+
+                            <Label Text="Palíndromos" 
+                                   TextColor="#1A1A1A" 
+                                   FontSize="38" 
+                                   FontAttributes="Bold" 
+                                   HorizontalOptions="Center"/>
+
+                            <Label Text="⟷" 
+                                   FontSize="40" 
+                                   TextColor="#00B0FF" 
+                                   HorizontalOptions="Center" 
+                                   FontAttributes="Bold"
+                                   Opacity="0.8"/>
+                        </VerticalStackLayout>
+
+                        <Border Stroke="#00B0FF" StrokeThickness="1" StrokeShape="RoundRectangle 15" BackgroundColor="#80FFFFFF" HeightRequest="60" Padding="15,0">
+                            <Entry x:Name="InputEntry" 
+                                   Placeholder="Escribe una frase..." 
+                                   TextColor="#1A1A1A" 
+                                   PlaceholderColor="#888" 
+                                   FontSize="18"
+                                   HorizontalTextAlignment="Center"
+                                   VerticalOptions="Center"/>
+                        </Border>
+
+                        <Button Text="ESCANEAR SIMETRÍA" 
+                                Clicked="OnVerificarClicked"
+                                TextColor="White" 
+                                FontAttributes="Bold" 
+                                FontSize="15"
+                                CornerRadius="25"
+                                HeightRequest="55">
+                            <Button.Background>
+                                <LinearGradientBrush EndPoint="1,0">
+                                    <GradientStop Color="#00B0FF" Offset="0.0"/>
+                                    <GradientStop Color="#0081CB" Offset="1.0"/>
+                                </LinearGradientBrush>
+                            </Button.Background>
+                            <Button.Shadow>
+                                <Shadow Brush="#00B0FF" Offset="0,5" Radius="15" Opacity="0.4"/>
+                            </Button.Shadow>
+                        </Button>
+
+                        <Border x:Name="ResultCard" 
+                                BackgroundColor="#F0F8FF" 
+                                StrokeShape="RoundRectangle 20" 
+                                Padding="20" 
+                                StrokeThickness="0" 
+                                Opacity="0">
+                            <VerticalStackLayout Spacing="10">
+                                <Label x:Name="ResultIcon" Text="" FontSize="40" HorizontalOptions="Center"/>
+
+                                <Label x:Name="ResultLabel" 
+                                       Text="..." 
+                                       TextColor="#01579B" 
+                                       FontSize="18" 
+                                       FontAttributes="Bold"
+                                       HorizontalTextAlignment="Center"/>
+
+                                <Label x:Name="ResultDetail" 
+                                       Text="" 
+                                       TextColor="#555" 
+                                       FontSize="12" 
+                                       HorizontalTextAlignment="Center"
+                                       LineBreakMode="WordWrap"/>
+                            </VerticalStackLayout>
+                        </Border>
+
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+        </ScrollView>
+    </Grid>
+</ContentPage>

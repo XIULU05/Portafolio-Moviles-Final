@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="App4.MainPage">
+
+    <Grid>
+        <Image Source="niebla.png"
+               Aspect="AspectFill" />
+
+        <StackLayout VerticalOptions="Start" 
+                     HorizontalOptions="Center"
+                     Padding="20" 
+                     Spacing="20"
+                     Margin="0,40,0,0">
+
+            <Label Text="Bucle For: 1 al 100"
+                   FontSize="38"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   TextColor="White"
+                   LineBreakMode="WordWrap"/>
+
+            <Button x:Name="StartButton"
+                    Text="GENERAR NÚMEROS"
+                    Clicked="OnGenerateNumbersClicked"
+                    BackgroundColor="#4DD0E1" 
+                    TextColor="#252D30"
+                    CornerRadius="15"
+                    FontAttributes="Bold"
+                    FontSize="16"
+                    HeightRequest="56"
+                    HorizontalOptions="Center"
+                    WidthRequest="280"
+                    Margin="0,10,0,0"/>
+
+            <Frame BackgroundColor="#BF252D30" 
+                   CornerRadius="15" 
+                   HasShadow="True"
+                   Padding="15"
+                   VerticalOptions="FillAndExpand"
+                   HeightRequest="300" 
+                   WidthRequest="280" 
+                   Margin="0,20,0,0">
+                <ScrollView>
+                    <Label x:Name="NumbersLabel"
+                           FontSize="22"
+                           TextColor="White"
+                           LineHeight="1.5"
+                           Text="Presiona para generar..."/>
+                </ScrollView>
+            </Frame>
+
+        </StackLayout>
+    </Grid>
+</ContentPage>

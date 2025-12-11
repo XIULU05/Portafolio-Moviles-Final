@@ -1,0 +1,95 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="App19.MainPage"
+             NavigationPage.HasNavigationBar="False"
+             Shell.NavBarIsVisible="False">
+
+    <Grid>
+        <Image Source="fondo_edad.jpg"
+               Aspect="AspectFill"
+               HorizontalOptions="FillAndExpand"
+               VerticalOptions="FillAndExpand"/>
+
+        <ScrollView>
+            <Grid RowDefinitions="*" Padding="25">
+
+                <Border StrokeShape="RoundRectangle 35"
+                        StrokeThickness="1.5"
+                        BackgroundColor="#80FFFFFF" 
+                        Padding="30"
+                        VerticalOptions="Center"
+                        Margin="0,20">
+
+                    <Border.Stroke>
+                        <LinearGradientBrush EndPoint="1,1">
+                            <GradientStop Color="#FFFFFF" Offset="0.0"/>
+                            <GradientStop Color="#00B0FF" Offset="1.0"/>
+                        </LinearGradientBrush>
+                    </Border.Stroke>
+
+                    <Border.Shadow>
+                        <Shadow Brush="#0072FF" Offset="0,10" Radius="30" Opacity="0.2"/>
+                    </Border.Shadow>
+
+                    <VerticalStackLayout Spacing="25">
+
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="ANÁLISIS TEMPORAL" TextColor="#0072FF" FontSize="11" FontAttributes="Bold" CharacterSpacing="3" HorizontalOptions="Center"/>
+                            <Label Text="Chronos ID" TextColor="#1A1A1A" FontSize="38" FontAttributes="Bold" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Spacing="5">
+                            <Label Text="FECHA DE ORIGEN" TextColor="#444" FontSize="10" FontAttributes="Bold" HorizontalOptions="Center"/>
+                            <Border Stroke="#0072FF" StrokeThickness="1" StrokeShape="RoundRectangle 15" BackgroundColor="#90FFFFFF" HeightRequest="55" Padding="10,0">
+                                <Grid ColumnDefinitions="30, *">
+                                    <Label Grid.Column="0" Text="📅" VerticalOptions="Center" FontSize="18"/>
+                                    <DatePicker x:Name="PickerFecha" Grid.Column="1" TextColor="#1A1A1A" FontSize="16" Format="D" HorizontalOptions="FillAndExpand" VerticalOptions="Center"/>
+                                </Grid>
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <Button Text="CALCULAR TIEMPO" 
+                                Clicked="OnCalculateClicked"
+                                BackgroundColor="#0072FF" 
+                                TextColor="White" 
+                                FontAttributes="Bold" 
+                                CornerRadius="25"
+                                HeightRequest="50"
+                                Shadow="{Shadow Brush=#0072FF, Offset='0,5', Radius=15, Opacity=0.4}"/>
+
+                        <Border x:Name="ResultCard" BackgroundColor="#E6F4FF" StrokeShape="RoundRectangle 20" Padding="20" StrokeThickness="0" Opacity="0">
+                            <VerticalStackLayout Spacing="15">
+
+                                <VerticalStackLayout>
+                                    <Label Text="TIEMPO DE VIDA" TextColor="#7F8C8D" FontSize="10" FontAttributes="Bold" HorizontalOptions="Center"/>
+                                    <Label x:Name="LblEdadGrande" Text="0 Años" TextColor="#01579B" FontSize="32" FontAttributes="Bold" HorizontalOptions="Center"/>
+                                </VerticalStackLayout>
+
+                                <Label x:Name="LblDetalleTiempo" 
+                                       Text="..." 
+                                       TextColor="#333" 
+                                       FontSize="13" 
+                                       HorizontalTextAlignment="Center"/>
+
+                                <Border Stroke="#0072FF" StrokeThickness="1" StrokeShape="RoundRectangle 15" BackgroundColor="White" Padding="15">
+                                    <VerticalStackLayout Spacing="5">
+                                        <Label Text="✨ INSIGHT PERSONAL" TextColor="#0072FF" FontSize="9" FontAttributes="Bold" CharacterSpacing="1"/>
+                                        <Label x:Name="LblMensajeEspecial" 
+                                               Text="..." 
+                                               TextColor="#333" 
+                                               FontSize="12" 
+                                               FontAttributes="Italic" 
+                                               HorizontalTextAlignment="Start"/>
+                                    </VerticalStackLayout>
+                                </Border>
+
+                            </VerticalStackLayout>
+                        </Border>
+
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+        </ScrollView>
+    </Grid>
+</ContentPage>

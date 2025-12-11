@@ -1,0 +1,91 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="App15.MainPage"
+             NavigationPage.HasNavigationBar="False"
+             Shell.NavBarIsVisible="False">
+
+    <Grid>
+        <Image Source="fondo_fibonacci.jpg"
+               Aspect="AspectFill"
+               HorizontalOptions="FillAndExpand"
+               VerticalOptions="FillAndExpand"/>
+
+        <ScrollView>
+            <Grid RowDefinitions="*" Padding="30">
+
+                <Border StrokeShape="RoundRectangle 40"
+                        StrokeThickness="1.5"
+                        BackgroundColor="#CCFFFFFF" 
+                        Padding="30"
+                        VerticalOptions="Center"
+                        Margin="1, 20, 1, 20">
+                    <Border.Stroke>
+                        <LinearGradientBrush EndPoint="1,1">
+                            <GradientStop Color="#FFFFFF" Offset="0.0"/>
+                            <GradientStop Color="#00E5FF" Offset="1.0"/>
+                        </LinearGradientBrush>
+                    </Border.Stroke>
+
+                    <Border.Shadow>
+                        <Shadow Brush="#00E5FF" Offset="0,0" Radius="30" Opacity="0.4"/>
+                    </Border.Shadow>
+
+                    <VerticalStackLayout Spacing="25">
+
+                        <VerticalStackLayout Spacing="5">
+                            <Label Text="SECUENCIA MATEMÁTICA" 
+                                   TextColor="#0072FF" 
+                                   FontSize="12" 
+                                   FontAttributes="Bold" 
+                                   CharacterSpacing="3" 
+                                   HorizontalOptions="Center"/>
+
+                            <Label Text="Fibonacci" 
+                                   TextColor="#1A1A1A" 
+                                   FontSize="42" 
+                                   FontAttributes="Bold" 
+                                   HorizontalOptions="Center"/>
+
+                            <Label Text="φ" FontSize="50" TextColor="#00E5FF" HorizontalOptions="Center" FontAttributes="Bold"/>
+                        </VerticalStackLayout>
+
+                        <Border Stroke="#0072FF" StrokeThickness="1" StrokeShape="RoundRectangle 15" BackgroundColor="#80FFFFFF" HeightRequest="60" Padding="15,0">
+                            <Entry x:Name="InputEntry" 
+                                   Placeholder="Ingresa un número (N)" 
+                                   Keyboard="Numeric" 
+                                   TextColor="#1A1A1A" 
+                                   PlaceholderColor="#666" 
+                                   FontSize="20"
+                                   HorizontalTextAlignment="Center"
+                                   VerticalOptions="Center"/>
+                        </Border>
+
+                        <Button Text="CALCULAR" 
+                                Clicked="OnCalculateClicked"
+                                BackgroundColor="#0072FF" 
+                                TextColor="White" 
+                                FontAttributes="Bold" 
+                                FontSize="16"
+                                CornerRadius="25"
+                                HeightRequest="55"
+                                Shadow="{Shadow Brush=#0072FF, Offset='0,5', Radius=15, Opacity=0.4}"/>
+
+                        <Border BackgroundColor="#F0F8FF" StrokeShape="RoundRectangle 20" Padding="20" StrokeThickness="0">
+                            <VerticalStackLayout Spacing="10">
+                                <Label Text="RESULTADO:" TextColor="#7F8C8D" FontSize="11" FontAttributes="Bold" CharacterSpacing="1"/>
+                                <Label x:Name="ResultLabel" 
+                                       Text="..." 
+                                       TextColor="#2C3E50" 
+                                       FontSize="18" 
+                                       LineBreakMode="WordWrap"
+                                       HorizontalTextAlignment="Center"/>
+                            </VerticalStackLayout>
+                        </Border>
+
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+        </ScrollView>
+    </Grid>
+</ContentPage>

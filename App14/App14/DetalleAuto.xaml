@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="App14.DetalleAuto"
+             BackgroundColor="#050505">
+
+    <Grid>
+        <Image Source="fondo_showroom.png" Aspect="AspectFill" Opacity="0.3"/>
+
+        <ScrollView>
+            <VerticalStackLayout>
+                <Image x:Name="ImgAuto" Aspect="AspectFill" HeightRequest="350" HorizontalOptions="Fill"/>
+
+                <Border StrokeShape="RoundRectangle 30,30,0,0" Margin="0,-30,0,0" BackgroundColor="#151515" Padding="25" StrokeThickness="0">
+                    <VerticalStackLayout Spacing="15">
+
+                        <Grid ColumnDefinitions="*, Auto">
+                            <VerticalStackLayout>
+                                <Label x:Name="LblMarca" TextColor="#AAA" FontSize="14" FontAttributes="Bold" CharacterSpacing="2"/>
+                                <Label x:Name="LblModelo" TextColor="White" FontSize="28" FontAttributes="Bold"/>
+                            </VerticalStackLayout>
+                            <Border BackgroundColor="White" StrokeShape="RoundRectangle 10" Padding="5" HeightRequest="50" WidthRequest="70">
+                                <Image x:Name="ImgLogo" Aspect="AspectFit"/>
+                            </Border>
+                        </Grid>
+
+                        <Label Text="PRECIO DE LISTA" TextColor="Gray" FontSize="12" Margin="0,10,0,0"/>
+                        <Label x:Name="LblPrecio" TextColor="#FFD700" FontSize="34" FontAttributes="Bold"/>
+
+                        <BoxView HeightRequest="1" Color="#333" Margin="0,10"/>
+
+                        <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="15" RowSpacing="15">
+
+                            <Border BackgroundColor="#252525" StrokeShape="RoundRectangle 15" Padding="15" StrokeThickness="0">
+                                <VerticalStackLayout Spacing="5">
+                                    <Image Source="icon_engine.png" HeightRequest="24" WidthRequest="24" HorizontalOptions="Start"/>
+                                    <Label Text="MOTOR" TextColor="#888" FontSize="10" FontAttributes="Bold"/>
+                                    <Label x:Name="LblMotor" TextColor="White" FontSize="14" FontAttributes="Bold"/>
+                                </VerticalStackLayout>
+                            </Border>
+
+                            <Border Grid.Column="1" BackgroundColor="#252525" StrokeShape="RoundRectangle 15" Padding="15" StrokeThickness="0">
+                                <VerticalStackLayout Spacing="5">
+                                    <Image Source="icon_fuel.png" HeightRequest="24" WidthRequest="24" HorizontalOptions="Start"/>
+                                    <Label Text="TIPO" TextColor="#888" FontSize="10" FontAttributes="Bold"/>
+                                    <Label x:Name="LblCombustible" TextColor="White" FontSize="14" FontAttributes="Bold"/>
+                                </VerticalStackLayout>
+                            </Border>
+
+                            <Border Grid.Row="1" BackgroundColor="#252525" StrokeShape="RoundRectangle 15" Padding="15" StrokeThickness="0">
+                                <VerticalStackLayout Spacing="5">
+                                    <Image Source="icon_stock.png" HeightRequest="24" WidthRequest="24" HorizontalOptions="Start"/>
+                                    <Label Text="DISPONIBILIDAD" TextColor="#888" FontSize="10" FontAttributes="Bold"/>
+                                    <Label x:Name="LblStock" TextColor="#00E676" FontSize="14" FontAttributes="Bold"/>
+                                </VerticalStackLayout>
+                            </Border>
+
+                            <Border Grid.Row="1" Grid.Column="1" BackgroundColor="#252525" StrokeShape="RoundRectangle 15" Padding="15" StrokeThickness="0">
+                                <VerticalStackLayout Spacing="5">
+                                    <Label Text="🏎️" FontSize="24" HorizontalOptions="Start"/>
+                                    <Label Text="CATEGORÍA" TextColor="#888" FontSize="10" FontAttributes="Bold"/>
+                                    <Label x:Name="LblTipo" TextColor="White" FontSize="14" FontAttributes="Bold"/>
+                                </VerticalStackLayout>
+                            </Border>
+
+                        </Grid>
+
+                        <Button Text="SOLICITAR INFORMACIÓN" BackgroundColor="#FFD700" TextColor="Black" FontAttributes="Bold" CornerRadius="25" HeightRequest="55" Margin="0,20,0,0"/>
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <Button Text="✕" Clicked="OnCerrarClicked" BackgroundColor="#80000000" TextColor="White" HeightRequest="40" WidthRequest="40" CornerRadius="20" HorizontalOptions="Start" VerticalOptions="Start" Margin="20"/>
+    </Grid>
+</ContentPage>

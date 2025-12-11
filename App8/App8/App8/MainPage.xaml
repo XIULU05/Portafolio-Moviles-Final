@@ -1,0 +1,75 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="App8.MainPage"
+             NavigationPage.HasNavigationBar="False">
+
+    <Grid>
+        <Image Source="descarga.jpg" 
+               Aspect="AspectFill" />
+
+        <Frame BackgroundColor="#BF252D30" 
+               CornerRadius="15" 
+               HasShadow="True"
+               Padding="20"
+               VerticalOptions="Center"
+               HorizontalOptions="Center"
+               Margin="0"
+               WidthRequest="300">
+
+            <StackLayout Spacing="20">
+
+                <Label Text="Calculadora"
+                       FontSize="34"
+                       FontAttributes="Bold"
+                       TextColor="White"
+                       HorizontalOptions="Center"/>
+
+                <Frame CornerRadius="10" Padding="1" BorderColor="#555555">
+                    <Entry x:Name="num1Entry"
+                           Placeholder="Número 1"
+                           PlaceholderColor="#a0a0a0"
+                           TextColor="Black"
+                           Keyboard="Numeric"
+                           FontSize="18"
+                           HorizontalTextAlignment="Center"
+                           BackgroundColor="Transparent"/>
+                </Frame>
+
+                <Frame CornerRadius="10" Padding="1" BorderColor="#555555">
+                    <Entry x:Name="num2Entry"
+                           Placeholder="Número 2"
+                           PlaceholderColor="#a0a0a0"
+                           TextColor="Black"
+                           Keyboard="Numeric"
+                           FontSize="18"
+                           HorizontalTextAlignment="Center"
+                           BackgroundColor="Transparent"/>
+                </Frame>
+
+                <Grid ColumnSpacing="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <Button Grid.Column="0" Text="+" Clicked="OnOperationClicked" BackgroundColor="#00897B" TextColor="White" CornerRadius="10" FontAttributes="Bold" FontSize="20"/>
+                    <Button Grid.Column="1" Text="-" Clicked="OnOperationClicked" BackgroundColor="#00897B" TextColor="White" CornerRadius="10" FontAttributes="Bold" FontSize="20"/>
+                    <Button Grid.Column="2" Text="*" Clicked="OnOperationClicked" BackgroundColor="#00897B" TextColor="White" CornerRadius="10" FontAttributes="Bold" FontSize="20"/>
+                    <Button Grid.Column="3" Text="/" Clicked="OnOperationClicked" BackgroundColor="#00897B" TextColor="White" CornerRadius="10" FontAttributes="Bold" FontSize="20"/>
+                </Grid>
+
+                <Label x:Name="resultadoLabel"
+                       Text="Resultado:"
+                       TextColor="White"
+                       FontSize="20"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center"
+                       Margin="0,10,0,0"/>
+
+            </StackLayout>
+        </Frame>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,115 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="App17.MainPage"
+             NavigationPage.HasNavigationBar="False"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="Black">
+
+    <Grid>
+        <Image Source="fondo_temp.png"
+               Aspect="AspectFill"
+               HorizontalOptions="FillAndExpand"
+               VerticalOptions="FillAndExpand"/>
+
+        <ScrollView>
+            <VerticalStackLayout Spacing="30" Padding="30" VerticalOptions="Center">
+
+                <Border StrokeShape="RoundRectangle 20"
+                        StrokeThickness="0"
+                        BackgroundColor="#80000000" 
+                        Padding="20"
+                        HorizontalOptions="Center">
+                    <VerticalStackLayout Spacing="2">
+                        <Label Text="SISTEMA TÉRMICO" 
+                               TextColor="#AAAAAA" 
+                               FontSize="12" 
+                               FontAttributes="Bold" 
+                               CharacterSpacing="4" 
+                               HorizontalOptions="Center"/>
+                        <Label Text="CONVERTIDOR" 
+                               TextColor="White" 
+                               FontSize="32" 
+                               FontAttributes="Bold" 
+                               HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border StrokeShape="RoundRectangle 30"
+                        StrokeThickness="2"
+                        Stroke="#FFFFFF"
+                        BackgroundColor="#90202020" 
+                        HeightRequest="120"
+                        Padding="20">
+                    <Border.Shadow>
+                        <Shadow Brush="White" Offset="0,0" Radius="20" Opacity="0.5"/>
+                    </Border.Shadow>
+
+                    <VerticalStackLayout VerticalOptions="Center">
+                        <Label Text="ENTRADA CELSIUS (°C)" TextColor="#CCC" FontSize="12" HorizontalOptions="Center" FontAttributes="Bold"/>
+                        <Entry x:Name="InputCelsius"
+                               Placeholder="0"
+                               PlaceholderColor="#555"
+                               TextColor="White"
+                               FontSize="40"
+                               FontAttributes="Bold"
+                               Keyboard="Numeric"
+                               HorizontalTextAlignment="Center"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Button Text="ANALIZAR TEMPERATURA"
+                        Clicked="OnConvertClicked"
+                        BackgroundColor="White"
+                        TextColor="Black"
+                        FontAttributes="Bold"
+                        CornerRadius="25"
+                        HeightRequest="55"
+                        Margin="20,0">
+                    <Button.Shadow>
+                        <Shadow Brush="White" Offset="0,5" Radius="15" Opacity="0.5"/>
+                    </Button.Shadow>
+                </Button>
+
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="15">
+
+                    <Border Grid.Column="0"
+                            StrokeShape="RoundRectangle 20"
+                            StrokeThickness="2"
+                            Stroke="#00E5FF"
+                            BackgroundColor="#90001020" 
+                            HeightRequest="150"
+                            Padding="10">
+                        <Border.Shadow>
+                            <Shadow Brush="#00E5FF" Offset="0,0" Radius="20" Opacity="0.6"/>
+                        </Border.Shadow>
+                        <VerticalStackLayout VerticalOptions="Center" Spacing="5">
+                            <Label Text="❄️ KELVIN" TextColor="#00E5FF" FontSize="12" FontAttributes="Bold" HorizontalOptions="Center"/>
+                            <Label x:Name="LblKelvin" Text="---" TextColor="White" FontSize="28" FontAttributes="Bold" HorizontalOptions="Center"/>
+                            <Label Text="K" TextColor="#00E5FF" FontSize="18" HorizontalOptions="Center" Opacity="0.7"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Grid.Column="1"
+                            StrokeShape="RoundRectangle 20"
+                            StrokeThickness="2"
+                            Stroke="#FFD700"
+                            BackgroundColor="#90201000" 
+                            HeightRequest="150"
+                            Padding="10">
+                        <Border.Shadow>
+                            <Shadow Brush="#FF4500" Offset="0,0" Radius="20" Opacity="0.6"/>
+                        </Border.Shadow>
+                        <VerticalStackLayout VerticalOptions="Center" Spacing="5">
+                            <Label Text="🔥 FAHRENHEIT" TextColor="#FFD700" FontSize="12" FontAttributes="Bold" HorizontalOptions="Center"/>
+                            <Label x:Name="LblFahrenheit" Text="---" TextColor="White" FontSize="28" FontAttributes="Bold" HorizontalOptions="Center"/>
+                            <Label Text="°F" TextColor="#FFD700" FontSize="18" HorizontalOptions="Center" Opacity="0.7"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                </Grid>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

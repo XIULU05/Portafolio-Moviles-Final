@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="App3.LoginPage"
+             BackgroundColor="#f8f8f8">
+
+    <Grid Padding="25" VerticalOptions="CenterAndExpand">
+        <Frame HasShadow="True" CornerRadius="20" Padding="25,30" BackgroundColor="White">
+            <StackLayout Spacing="20">
+                <Label Text="Inicio de Sesión" 
+                       FontSize="34" 
+                       FontAttributes="Bold" 
+                       HorizontalOptions="Center" 
+                       TextColor="#2c3e50"/>
+
+                <Frame CornerRadius="10" BorderColor="#dddddd" Padding="1" HasShadow="False">
+                    <Entry x:Name="UserEntry"
+                           Placeholder="Usuario"
+                           PlaceholderColor="#a0a0a0"
+                           FontSize="18"
+                           HeightRequest="55"
+                           HorizontalTextAlignment="Center" 
+                           TextColor="#333333"/>
+                </Frame>
+
+                <Frame CornerRadius="10" BorderColor="#dddddd" Padding="1" HasShadow="False">
+                    <Entry x:Name="PasswordEntry"
+                           Placeholder="Contraseña"
+                           PlaceholderColor="#a0a0a0"
+                           IsPassword="True"
+                           FontSize="18"
+                           HeightRequest="55"
+                           HorizontalTextAlignment="Center" 
+                           TextColor="#333333"/>
+                </Frame>
+
+                <Button Text="INGRESAR"
+                        Clicked="Login_Clicked"
+                        BackgroundColor="#007bff" TextColor="White"
+                        CornerRadius="10"
+                        FontAttributes="Bold"
+                        FontSize="18"
+                        HeightRequest="56"
+                        Margin="0,10,0,0"/>
+
+                <Label x:Name="LoginResultLabel"
+                       FontSize="18"
+                       HorizontalOptions="Center"
+                       HorizontalTextAlignment="Center"/>
+            </StackLayout>
+        </Frame>
+    </Grid>
+</ContentPage>

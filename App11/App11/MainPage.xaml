@@ -1,0 +1,171 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="App11.MainPage"
+             NavigationPage.HasNavigationBar="False"
+             Shell.NavBarIsVisible="False">
+
+    <Grid>
+        <Image Source="fondo_app11.png"
+               Aspect="AspectFill"
+               HorizontalOptions="FillAndExpand"
+               VerticalOptions="FillAndExpand"/>
+
+        <Grid RowDefinitions="Auto, *">
+
+            <Border Grid.Row="0"
+                    Margin="20,40,20,10"
+                    StrokeThickness="0"
+                    BackgroundColor="#CCFFFFFF"
+                    StrokeShape="RoundRectangle 20"
+                    Padding="20">
+                <Border.Shadow>
+                    <Shadow Brush="#0072FF" Offset="0,5" Radius="15" Opacity="0.2"/>
+                </Border.Shadow>
+
+                <Grid ColumnDefinitions="*, Auto">
+                    <VerticalStackLayout Spacing="2">
+                        <Label Text="PORTAL ACADÉMICO" 
+                               TextColor="#0072FF" 
+                               FontSize="12" 
+                               FontAttributes="Bold" 
+                               CharacterSpacing="2"/>
+                        <Label Text="Estudiantes" 
+                               TextColor="#1A1A1A" 
+                               FontSize="28" 
+                               FontAttributes="Bold"/>
+                    </VerticalStackLayout>
+
+                    <Border Grid.Column="1" 
+                            BackgroundColor="#E3F2FD" 
+                            StrokeShape="RoundRectangle 15" 
+                            Padding="15,5"
+                            VerticalOptions="Center">
+                        <Label Text="10 Activos" TextColor="#0072FF" FontAttributes="Bold" FontSize="12"/>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <CollectionView x:Name="StudentList"
+                            Grid.Row="1"
+                            SelectionMode="None"
+                            Margin="15,0">
+
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="15"/>
+                </CollectionView.ItemsLayout>
+
+                <CollectionView.Header>
+                    <Grid HeightRequest="10" BackgroundColor="Transparent"/>
+                </CollectionView.Header>
+
+                <CollectionView.Footer>
+                    <Grid HeightRequest="85" BackgroundColor="Transparent"/>
+                </CollectionView.Footer>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border StrokeShape="RoundRectangle 20"
+                                StrokeThickness="0"
+                                BackgroundColor="#E6FFFFFF" 
+                                Padding="0"
+                                Margin="5">
+
+                            <Border.Shadow>
+                                <Shadow Brush="Black" Offset="0,4" Radius="8" Opacity="0.1"/>
+                            </Border.Shadow>
+
+                            <Grid ColumnDefinitions="100, *">
+
+                                <BoxView Grid.Column="0" Color="#08000000"
+                                <Grid Grid.Column="0" HorizontalOptions="Center" VerticalOptions="Center">
+                                    <Border StrokeShape="RoundRectangle 40"
+                                            HeightRequest="70"
+                                            WidthRequest="70"
+                                            StrokeThickness="3"
+                                            Stroke="White">
+                                        <Image Source="{Binding Foto}" Aspect="AspectFill"/>
+                                    </Border>
+
+                                    <Border BackgroundColor="#00E676"
+                                            HeightRequest="16"
+                                            WidthRequest="16"
+                                            Stroke="White"
+                                            StrokeThickness="2"
+                                            StrokeShape="RoundRectangle 8"
+                                            HorizontalOptions="End"
+                                            VerticalOptions="End"
+                                            Margin="0,0,5,5"/>
+                                </Grid>
+
+                                <VerticalStackLayout Grid.Column="1" 
+                                                     Padding="15,15,15,15" 
+                                                     Spacing="5" 
+                                                     VerticalOptions="Center">
+
+                                    <Label Text="{Binding Nombre}" 
+                                           FontSize="16" 
+                                           FontAttributes="Bold" 
+                                           TextColor="#2c3e50"
+                                           LineBreakMode="TailTruncation"/>
+
+                                    <Border HorizontalOptions="Start"
+                                            Padding="8,2"
+                                            StrokeThickness="0"
+                                            StrokeShape="RoundRectangle 8">
+                                        <Border.Background>
+                                            <LinearGradientBrush EndPoint="1,0">
+                                                <GradientStop Color="#00C6FF" Offset="0.0"/>
+                                                <GradientStop Color="#0072FF" Offset="1.0"/>
+                                            </LinearGradientBrush>
+                                        </Border.Background>
+                                        <Label Text="{Binding Matricula}" 
+                                               FontSize="11" 
+                                               TextColor="White"
+                                               FontAttributes="Bold"/>
+                                    </Border>
+                                </VerticalStackLayout>
+
+                                <Label Grid.Column="1" Text="›" FontSize="24" TextColor="#CCCCCC" HorizontalOptions="End" VerticalOptions="Center" Margin="0,0,15,0"/>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Button x:Name="BtnCargar"
+                    Grid.Row="1"
+                    Text="⬇ SINCRONIZAR DATOS"
+                    Clicked="OnLoadClicked"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="25"
+                    HeightRequest="55"
+                    WidthRequest="240"
+                    VerticalOptions="End"
+                    HorizontalOptions="Center"
+                    Margin="0,0,0,30">
+                <Button.Background>
+                    <LinearGradientBrush EndPoint="1,0">
+                        <GradientStop Color="#00C6FF" Offset="0.0"/>
+                        <GradientStop Color="#0072FF" Offset="1.0"/>
+                    </LinearGradientBrush>
+                </Button.Background>
+                <Button.Shadow>
+                    <Shadow Brush="#0072FF" Offset="0,8" Radius="20" Opacity="0.5"/>
+                </Button.Shadow>
+            </Button>
+
+            <ActivityIndicator x:Name="IndicadorCarga"
+                               IsRunning="False"
+                               IsVisible="False"
+                               Color="#0072FF"
+                               HeightRequest="50"
+                               WidthRequest="50"
+                               Grid.Row="1"
+                               VerticalOptions="Center"
+                               HorizontalOptions="Center"/>
+
+        </Grid>
+    </Grid>
+</ContentPage>

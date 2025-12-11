@@ -1,0 +1,343 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+
+             x:Class="App12.MainPage"
+
+             NavigationPage.HasNavigationBar="False"
+
+             Shell.NavBarIsVisible="False">
+
+
+
+    <Grid>
+
+        <Image Source="fondo_light.png"
+
+               Aspect="AspectFill"
+
+               HorizontalOptions="FillAndExpand"
+
+               VerticalOptions="FillAndExpand"/>
+
+
+
+        <ScrollView>
+
+            <Grid RowDefinitions="Auto, *" Padding="20,30,20,20">
+
+
+
+                <VerticalStackLayout Grid.Row="0" Spacing="0" Margin="0,0,0,25">
+
+
+
+                    <Label Text="DEV STACK" 
+
+                           TextColor="#0072FF" 
+
+                           FontSize="12" 
+
+                           FontAttributes="Bold" 
+
+                           CharacterSpacing="4"
+
+                           HorizontalOptions="Center"
+
+                           Opacity="0.8"/>
+
+
+
+                    <Label Text="Tecnologías" 
+
+                           TextColor="#1A1A1A" 
+
+                           FontSize="40" 
+
+                           FontAttributes="Bold"
+
+                           HorizontalOptions="Center">
+
+                        <Label.Shadow>
+
+                            <Shadow Brush="#FFFFFF" Offset="2,2" Radius="1" Opacity="1.0"/>
+
+                        </Label.Shadow>
+
+                    </Label>
+
+
+
+                    <Border HeightRequest="4" 
+
+                            WidthRequest="50" 
+
+                            StrokeThickness="0" 
+
+                            HorizontalOptions="Center"
+
+                            StrokeShape="RoundRectangle 2"
+
+                            Margin="0,5,0,0">
+
+                        <Border.Background>
+
+                            <LinearGradientBrush EndPoint="1,0">
+
+                                <GradientStop Color="#00E5FF" Offset="0.0"/>
+
+                                <GradientStop Color="#0072FF" Offset="1.0"/>
+
+                            </LinearGradientBrush>
+
+                        </Border.Background>
+
+                        <Border.Shadow>
+
+                            <Shadow Brush="#00E5FF" Offset="0,0" Radius="10" Opacity="0.6"/>
+
+                        </Border.Shadow>
+
+                    </Border>
+
+                </VerticalStackLayout>
+
+
+
+                <Grid Grid.Row="1" ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto,Auto" ColumnSpacing="15" RowSpacing="15">
+
+
+
+                    <Border Grid.Row="0" Grid.Column="0" Style="{StaticResource HolographicCard}">
+
+                        <VerticalStackLayout Spacing="8" VerticalOptions="Center">
+
+                            <Image Source="html5.png" HeightRequest="60" WidthRequest="60"/>
+
+                            <Label Text="HTML 5" Style="{StaticResource CardLabel}"/>
+
+                        </VerticalStackLayout>
+
+                        <Border.GestureRecognizers>
+
+                            <TapGestureRecognizer Tapped="OnHtmlClicked"/>
+
+                        </Border.GestureRecognizers>
+
+                    </Border>
+
+
+
+                    <Border Grid.Row="0" Grid.Column="1" Style="{StaticResource HolographicCard}">
+
+                        <VerticalStackLayout Spacing="8" VerticalOptions="Center">
+
+                            <Image Source="css3.png" HeightRequest="60" WidthRequest="60"/>
+
+                            <Label Text="CSS 3" Style="{StaticResource CardLabel}"/>
+
+                        </VerticalStackLayout>
+
+                        <Border.GestureRecognizers>
+
+                            <TapGestureRecognizer Tapped="OnCssClicked"/>
+
+                        </Border.GestureRecognizers>
+
+                    </Border>
+
+
+
+                    <Border Grid.Row="1" Grid.Column="0" Style="{StaticResource HolographicCard}">
+
+                        <VerticalStackLayout Spacing="8" VerticalOptions="Center">
+
+                            <Image Source="js.png" HeightRequest="60" WidthRequest="60"/>
+
+                            <Label Text="JavaScript" Style="{StaticResource CardLabel}"/>
+
+                        </VerticalStackLayout>
+
+                        <Border.GestureRecognizers>
+
+                            <TapGestureRecognizer Tapped="OnJsClicked"/>
+
+                        </Border.GestureRecognizers>
+
+                    </Border>
+
+
+
+                    <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource HolographicCard}">
+
+                        <VerticalStackLayout Spacing="8" VerticalOptions="Center">
+
+                            <Image Source="cs.png" HeightRequest="60" WidthRequest="60"/>
+
+                            <Label Text="C#" Style="{StaticResource CardLabel}"/>
+
+                        </VerticalStackLayout>
+
+                        <Border.GestureRecognizers>
+
+                            <TapGestureRecognizer Tapped="OnCSharpClicked"/>
+
+                        </Border.GestureRecognizers>
+
+                    </Border>
+
+
+
+                    <Border Grid.Row="2" Grid.Column="0" Style="{StaticResource HolographicCard}">
+
+                        <VerticalStackLayout Spacing="8" VerticalOptions="Center">
+
+                            <Image Source="py.png" HeightRequest="60" WidthRequest="60"/>
+
+                            <Label Text="Python" Style="{StaticResource CardLabel}"/>
+
+                        </VerticalStackLayout>
+
+                        <Border.GestureRecognizers>
+
+                            <TapGestureRecognizer Tapped="OnPythonClicked"/>
+
+                        </Border.GestureRecognizers>
+
+                    </Border>
+
+
+
+                    <Border Grid.Row="2" Grid.Column="1" Style="{StaticResource HolographicCard}">
+
+                        <VerticalStackLayout Spacing="8" VerticalOptions="Center">
+
+                            <Image Source="react.png" HeightRequest="60" WidthRequest="60"/>
+
+                            <Label Text="React" Style="{StaticResource CardLabel}"/>
+
+                        </VerticalStackLayout>
+
+                        <Border.GestureRecognizers>
+
+                            <TapGestureRecognizer Tapped="OnReactClicked"/>
+
+                        </Border.GestureRecognizers>
+
+                    </Border>
+
+
+
+                    <Border Grid.Row="3" Grid.Column="0" Style="{StaticResource HolographicCard}">
+
+                        <VerticalStackLayout Spacing="8" VerticalOptions="Center">
+
+                            <Image Source="sql.png" HeightRequest="60" WidthRequest="60"/>
+
+                            <Label Text="SQL" Style="{StaticResource CardLabel}"/>
+
+                        </VerticalStackLayout>
+
+                        <Border.GestureRecognizers>
+
+                            <TapGestureRecognizer Tapped="OnSqlClicked"/>
+
+                        </Border.GestureRecognizers>
+
+                    </Border>
+
+
+
+                    <Border Grid.Row="3" Grid.Column="1" Style="{StaticResource HolographicCard}">
+
+                        <VerticalStackLayout Spacing="8" VerticalOptions="Center">
+
+                            <Image Source="github.png" HeightRequest="60" WidthRequest="60"/>
+
+                            <Label Text="GitHub" Style="{StaticResource CardLabel}"/>
+
+                        </VerticalStackLayout>
+
+                        <Border.GestureRecognizers>
+
+                            <TapGestureRecognizer Tapped="OnGitHubClicked"/>
+
+                        </Border.GestureRecognizers>
+
+                    </Border>
+
+
+
+                </Grid>
+
+            </Grid>
+
+        </ScrollView>
+
+    </Grid>
+
+
+
+    <ContentPage.Resources>
+
+
+
+        <Style x:Key="HolographicCard" TargetType="Border">
+
+            <Setter Property="StrokeThickness" Value="1.5"/>
+
+            <Setter Property="BackgroundColor" Value="#80FFFFFF"/>
+
+            <Setter Property="StrokeShape" Value="RoundRectangle 25"/>
+
+            <Setter Property="HeightRequest" Value="125"/>
+
+            <Setter Property="Padding" Value="10"/>
+
+
+
+            <Setter Property="Stroke">
+
+                <LinearGradientBrush EndPoint="1,1">
+
+                    <GradientStop Color="#00C6FF" Offset="0.0"/>
+
+                    <GradientStop Color="#0072FF" Offset="1.0"/>
+
+                </LinearGradientBrush>
+
+            </Setter>
+
+
+
+            <Setter Property="Shadow">
+
+                <Shadow Brush="#0072FF" Offset="0,4" Radius="15" Opacity="0.25"/>
+
+            </Setter>
+
+        </Style>
+
+
+
+        <Style x:Key="CardLabel" TargetType="Label">
+
+            <Setter Property="TextColor" Value="#2c3e50"/>
+
+            <Setter Property="FontSize" Value="15"/>
+
+            <Setter Property="FontAttributes" Value="Bold"/>
+
+            <Setter Property="HorizontalOptions" Value="Center"/>
+
+        </Style>
+
+
+
+    </ContentPage.Resources>
+
+
+
+</ContentPage>

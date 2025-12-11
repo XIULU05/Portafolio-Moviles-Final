@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="App7.MainPage">
+
+    <Grid>
+        <Image Source="prota.png" 
+               Aspect="AspectFill" />
+
+        <Label Text="Foreach: Tablas 1-12"
+               FontSize="28"
+               FontAttributes="Bold"
+               TextColor="White"
+               VerticalOptions="Start"
+               HorizontalOptions="Start"
+               Margin="30,22,0,0"/>
+
+        <Button x:Name="StartButton"
+                Text="GENERAR TABLAS"
+                Clicked="OnGenerateTablesClicked"
+                BackgroundColor="#AB47BC" 
+                TextColor="White"
+                CornerRadius="15"
+                FontAttributes="Bold"
+                FontSize="16"
+                HeightRequest="56"
+                WidthRequest="250"
+                VerticalOptions="Start"
+                HorizontalOptions="Start"
+                Margin="65,69,0,0"/>
+
+        <Frame BackgroundColor="#BF252D30" 
+               CornerRadius="15" 
+               HasShadow="True"
+               Padding="15"
+               HeightRequest="300" 
+               WidthRequest="250"
+               VerticalOptions="Start"
+               HorizontalOptions="Center"
+               Margin="30,150,10,0">
+            <ScrollView>
+                <Label x:Name="TablesLabel"
+                       FontSize="20"
+                       TextColor="White"
+                       LineHeight="1.5"
+                       Text="Presiona para generar las tablas de multiplicar..."/>
+            </ScrollView>
+        </Frame>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,64 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<xaml:ContentPage 
+    xmlns:xaml="http://xamarin.com/schemas/2014/forms/design"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="Detector_de_tipos_de_datos.MainPage">
+
+    <xaml:Grid>
+
+        <xaml:Image
+            Source="futu.png" 
+            Aspect="AspectFill"
+            Opacity="0.7" 
+            HorizontalOptions="FillAndExpand"
+            VerticalOptions="FillAndExpand"/>
+
+        <xaml:Grid RowDefinitions="Auto, *">
+            <xaml:Label 
+                xaml:Grid.Row="0"
+                Text="Detector de Tipos de Datos" 
+                FontSize="30"  
+                FontAttributes="Bold"
+                HorizontalOptions="Center"
+                VerticalOptions="Center"
+                TextColor="#FFFFFF" 
+                Margin="0,50,0,20"/>
+            <xaml:Frame 
+                xaml:Grid.Row="1"
+                BackgroundColor="#CC000000"  CornerRadius="15"
+                Padding="30"  Margin="25,0,25,50" HasShadow="True"
+                VerticalOptions="StartAndExpand">
+
+                <xaml:StackLayout Spacing="25">
+                    <xaml:Entry 
+                        x:Name="InputField" 
+                        Placeholder="Ingrese un valor aquí..." 
+                        PlaceholderColor="#CCCCCC"  FontSize="22" 
+                        TextColor="#FFFFFF"  BackgroundColor="#333333"  HeightRequest="55"  HorizontalTextAlignment="Center"/>
+
+                    <xaml:Button 
+                        Text="DETERMINAR TIPO DE DATO" 
+                        Clicked="OnDetermineDataTypeClicked" 
+                        FontSize="20" 
+                        FontAttributes="Bold"
+                        TextColor="#FFFFFF"  CornerRadius="12"  HeightRequest="60"  Margin="0,15,0,15"  Padding="15,0">
+                        <xaml:Button.Background>
+                            <xaml:LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <xaml:GradientStop Color="#00FFFF" Offset="0.1"/>
+                                <xaml:GradientStop Color="#8A2BE2" Offset="0.9"/>
+                            </xaml:LinearGradientBrush>
+                        </xaml:Button.Background>
+                    </xaml:Button>
+
+                    <xaml:Label 
+                        x:Name="ResultLabel" 
+                        Text="" 
+                        FontSize="24"  TextColor="#FFFFFF"  HorizontalTextAlignment="Center" 
+                        VerticalTextAlignment="Center"
+                        BackgroundColor="#444444"  HeightRequest="90"  Margin="0,15,0,0"/>
+                </xaml:StackLayout>
+            </xaml:Frame>
+        </xaml:Grid>
+    </xaml:Grid>
+</xaml:ContentPage>

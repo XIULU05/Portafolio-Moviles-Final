@@ -1,0 +1,78 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="App20.MainPage"
+             NavigationPage.HasNavigationBar="False"
+             Shell.NavBarIsVisible="False">
+
+    <Grid>
+        <Image Source="fondo_animales.jpg" Aspect="AspectFill" HorizontalOptions="FillAndExpand" VerticalOptions="FillAndExpand"/>
+
+        <ScrollView>
+            <Grid RowDefinitions="Auto, *" Padding="20,40,20,30">
+
+                <VerticalStackLayout Grid.Row="0" Spacing="5" Margin="0,0,0,25">
+                    <Label Text="BIO-LAB DATABASE" TextColor="#00E676" FontSize="12" FontAttributes="Bold" CharacterSpacing="3" HorizontalOptions="Center"/>
+                    <Label Text="Panel de Control" TextColor="#FFFFFF" FontSize="36" FontAttributes="Bold" HorizontalOptions="Center">
+                        <Label.Shadow>
+                            <Shadow Brush="Black" Offset="1,1" Radius="5" Opacity="0.5"/>
+                        </Label.Shadow>
+                    </Label>
+                    <BoxView HeightRequest="3" WidthRequest="50" Color="#00E676" CornerRadius="1.5" HorizontalOptions="Center" Margin="0,5,0,0"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Row="1" Spacing="25">
+
+                    <ScrollView x:Name="TopScrollView" Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
+                        <HorizontalStackLayout Spacing="10" HeightRequest="50" Padding="5">
+
+                            <Button Text="León" Clicked="OnAnimalSelected" BackgroundColor="#CCF1F8E9" TextColor="#1B5E20" FontAttributes="Bold" CornerRadius="20" HeightRequest="40" Padding="15,0"/>
+                            <Button Text="Elefante" Clicked="OnAnimalSelected" BackgroundColor="#CCF1F8E9" TextColor="#1B5E20" FontAttributes="Bold" CornerRadius="20" HeightRequest="40" Padding="15,0"/>
+                            <Button Text="Jirafa" Clicked="OnAnimalSelected" BackgroundColor="#CCF1F8E9" TextColor="#1B5E20" FontAttributes="Bold" CornerRadius="20" HeightRequest="40" Padding="15,0"/>
+                            <Button Text="Pingüino" Clicked="OnAnimalSelected" BackgroundColor="#CCE1F5FE" TextColor="#01579B" FontAttributes="Bold" CornerRadius="20" HeightRequest="40" Padding="15,0"/>
+
+                            <BoxView WidthRequest="2" Color="#80FFFFFF" VerticalOptions="Center" HeightRequest="20" Margin="5,0"/>
+
+                            <Button Text="Dr. Aizen" Clicked="OnAnimalSelected" BackgroundColor="#E0E0E0" TextColor="Black" BorderColor="White" BorderWidth="1" FontAttributes="Bold" CornerRadius="20" HeightRequest="40" Padding="15,0"/>
+                            <Button Text="Prof. Gojo" Clicked="OnAnimalSelected" BackgroundColor="#E3F2FD" TextColor="#0D47A1" BorderColor="#2962FF" BorderWidth="1" FontAttributes="Bold" CornerRadius="20" HeightRequest="40" Padding="15,0"/>
+                            <Button Text="Dir. Sukuna" Clicked="OnAnimalSelected" BackgroundColor="#FFEBEE" TextColor="#B71C1C" BorderColor="#D50000" BorderWidth="1" FontAttributes="Bold" CornerRadius="20" HeightRequest="40" Padding="15,0"/>
+                            <Button Text="Goku" Clicked="OnAnimalSelected" BackgroundColor="#FFF3E0" TextColor="#E65100" BorderColor="#FF9800" BorderWidth="1" FontAttributes="Bold" CornerRadius="20" HeightRequest="40" Padding="15,0"/>
+
+                        </HorizontalStackLayout>
+                    </ScrollView>
+
+                    <Border StrokeShape="RoundRectangle 30" StrokeThickness="1.5" BackgroundColor="#90FFFFFF" Padding="0">
+                        <Border.Stroke>
+                            <LinearGradientBrush EndPoint="1,1">
+                                <GradientStop Color="#00E676" Offset="0.0"/>
+                                <GradientStop Color="#00B0FF" Offset="1.0"/>
+                            </LinearGradientBrush>
+                        </Border.Stroke>
+
+                        <VerticalStackLayout Padding="15">
+                            <Border StrokeShape="RoundRectangle 20" StrokeThickness="1" BackgroundColor="#60001020" Stroke="#00E676" HeightRequest="280" Margin="0,0,0,20">
+                                <Image x:Name="ImgAnimal" Source="leon.png" Aspect="AspectFit" VerticalOptions="Center" Margin="10"/>
+                            </Border>
+
+                            <Border StrokeShape="RoundRectangle 20" StrokeThickness="1" BackgroundColor="#A0FFFFFF" Padding="15" Margin="0,0,0,15">
+                                <Grid ColumnDefinitions="*, Auto">
+                                    <VerticalStackLayout VerticalOptions="Center">
+                                        <Label x:Name="LblNombre" Text="LEÓN" TextColor="#1B5E20" FontSize="24" FontAttributes="Bold" LineBreakMode="TailTruncation"/>
+                                        <Label x:Name="LblCientifico" Text="Panthera leo" TextColor="#555" FontSize="14" FontAttributes="Italic"/>
+                                    </VerticalStackLayout>
+
+                                    <Grid Grid.Column="1" VerticalOptions="Center">
+                                        <ImageButton Source="icon_audio.png" Clicked="OnSpeakClicked" BackgroundColor="#00E676" CornerRadius="25" HeightRequest="50" WidthRequest="50" Padding="12"/>
+                                    </Grid>
+                                </Grid>
+                            </Border>
+
+                            <Label x:Name="LblDescripcion" Text="..." TextColor="#1A1A1A" FontSize="15" LineHeight="1.2" Padding="5,0"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                </VerticalStackLayout>
+            </Grid>
+        </ScrollView>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,117 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="App10.MainPage"
+             BackgroundColor="#F0F2F5"
+             NavigationPage.HasNavigationBar="False"
+             Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="Auto, *">
+
+        <Border Grid.Row="0"
+                StrokeThickness="0"
+                BackgroundColor="#1976D2"
+                Padding="20"
+                Margin="0,0,0,10">
+            <Border.Shadow>
+                <Shadow Brush="Black" Offset="0,3" Radius="5" Opacity="0.2"/>
+            </Border.Shadow>
+
+            <VerticalStackLayout Spacing="5" HorizontalOptions="Center">
+                <Label Text="LISTA DE USUARIOS" 
+                       TextColor="White" 
+                       FontSize="22" 
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center"/>
+
+                <Label Text="Conexión API JSON" 
+                       TextColor="#BBDEFB" 
+                       FontSize="14"
+                       HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+        </Border>
+
+        <CollectionView x:Name="ListaUsuarios"
+                        Grid.Row="1"
+                        SelectionMode="None"
+                        Margin="15,0">
+
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="10"/>
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border StrokeShape="RoundRectangle 10"
+                            StrokeThickness="0"
+                            BackgroundColor="White"
+                            Padding="15"
+                            Margin="0,2">
+                        <Border.Shadow>
+                            <Shadow Brush="Gray" Offset="1,1" Radius="3" Opacity="0.1"/>
+                        </Border.Shadow>
+
+                        <Grid ColumnDefinitions="Auto, *">
+                            <Border Grid.Column="0"
+                                    StrokeShape="RoundRectangle 25"
+                                    HeightRequest="50"
+                                    WidthRequest="50"
+                                    BackgroundColor="#E3F2FD"
+                                    StrokeThickness="0"
+                                    Margin="0,0,15,0">
+                                <Label Text="{Binding LetraInicial}"
+                                       TextColor="#1565C0"
+                                       FontSize="20"
+                                       FontAttributes="Bold"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"/>
+                            </Border>
+
+                            <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                                <Label Text="{Binding name}" 
+                                       FontSize="16" 
+                                       FontAttributes="Bold" 
+                                       TextColor="#333333"/>
+
+                                <Label Text="{Binding email}" 
+                                       FontSize="12" 
+                                       TextColor="#666666"/>
+
+                                <Label Text="{Binding company.name}" 
+                                       FontSize="11" 
+                                       TextColor="#1976D2"
+                                       FontAttributes="Italic"/>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button x:Name="BtnCargar"
+                Grid.Row="1"
+                Text="⬇ CARGAR DATOS"
+                Clicked="OnCargarClicked"
+                BackgroundColor="#1976D2"
+                TextColor="White"
+                FontAttributes="Bold"
+                CornerRadius="25"
+                HeightRequest="50"
+                WidthRequest="200"
+                VerticalOptions="End"
+                HorizontalOptions="Center"
+                Margin="0,0,0,30"
+                Shadow="{Shadow Brush=Black, Offset='2,2', Radius=5, Opacity=0.2}"/>
+
+        <ActivityIndicator x:Name="IndicadorCarga"
+                           IsRunning="False"
+                           IsVisible="False"
+                           Color="#1976D2"
+                           HeightRequest="50"
+                           WidthRequest="50"
+                           Grid.Row="1"
+                           VerticalOptions="Center"
+                           HorizontalOptions="Center"/>
+
+    </Grid>
+</ContentPage>

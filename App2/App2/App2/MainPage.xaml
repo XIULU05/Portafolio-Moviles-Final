@@ -1,0 +1,93 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="App2.MainPage"
+             BackgroundColor="#0c0a1d">
+
+    <ScrollView>
+        <Grid Padding="20" RowSpacing="25">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <Label Grid.Row="0" Margin="0,20,0,10">
+                <Label.FormattedText>
+                    <FormattedString>
+                        <Span Text="variables_contador"
+                              TextColor="#00f7ff"
+                              FontFamily="monospace"
+                              FontSize="28"
+                              FontAttributes="Bold"/>
+                        <Span Text="_"
+                              TextColor="#f800ff"
+                              FontFamily="monospace"
+                              FontSize="30"/>
+                    </FormattedString>
+                </Label.FormattedText>
+            </Label>
+
+            <Frame Grid.Row="1"
+                   BackgroundColor="#161b22"
+                   BorderColor="#00f7ff"
+                   CornerRadius="10"
+                   HasShadow="True"
+                   Padding="20">
+                <StackLayout Spacing="20">
+                    <Label Text="// CONTADOR DE IMPULSOS"
+                           TextColor="#8b949e"
+                           FontFamily="monospace"
+                           FontSize="14"
+                           HorizontalOptions="Center"/>
+
+                    <Label x:Name="lblContador"
+                           Text="0"
+                           TextColor="#00f7ff"
+                           FontFamily="monospace"
+                           FontSize="80"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center" />
+
+                    <Button Text="[ INCREMENTAR ]"
+                            FontFamily="monospace"
+                            FontAttributes="Bold"
+                            TextColor="#0c0a1d"
+                            BackgroundColor="#00f7ff"
+                            CornerRadius="8"
+                            HeightRequest="50"
+                            Clicked="OnIncrementarClicked" />
+                </StackLayout>
+            </Frame>
+
+            <Frame Grid.Row="2"
+                   BackgroundColor="#161b22"
+                   BorderColor="#f800ff"
+                   CornerRadius="10"
+                   HasShadow="True"
+                   Padding="20">
+                <StackLayout Spacing="15">
+                    <Button Text="[ MOSTRAR DATA ]"
+                            FontFamily="monospace"
+                            FontAttributes="Bold"
+                            TextColor="#f800ff"
+                            BackgroundColor="Transparent"
+                            BorderColor="#f800ff"
+                            BorderWidth="2"
+                            CornerRadius="8"
+                            HeightRequest="50"
+                            Clicked="OnMostrarLocalesClicked"/>
+
+                    <Label x:Name="lblResultado"
+                           Text="> Esperando transmisión de datos locales..."
+                           TextColor="#c9d1d9"
+                           FontFamily="monospace"
+                           FontSize="16"
+                           LineHeight="1.5"
+                           
+                           VerticalOptions="CenterAndExpand"/>
+                </StackLayout>
+            </Frame>
+        </Grid>
+    </ScrollView>
+</ContentPage>
